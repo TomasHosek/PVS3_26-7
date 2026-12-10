@@ -20,7 +20,7 @@ class Character {
      * @param opponent postava, na kterou je utoceno
      */
     public void attack(Character opponent) {
-        //TO-DO: doplnit telo
+        opponent.health -= attack;
     }
 
     public boolean isAlive() {
@@ -58,11 +58,39 @@ public class RPGQueue {
             System.out.println("Team 1: " + team1);
             System.out.println("Team 2: " + team2);
             System.out.println("-----------------------------------");
+
+            Character team1First = team1.poll();
+            Character team2First = team2.poll();
+
+
+            while (team1First.isAlive() && team2First.isAlive()) {
+                team1First.attack(team2First);
+
+                if (team2First.isAlive()) {
+                    team2First.attack(team1First);
+                }
+
+                else break;
+            }
+
+            if (team1First.isAlive()) {
+                team1.offer(team1First);
+            }
+
+            else team2.offer(team2First);
+
+            if (team1.isEmpty() || team2.isEmpty()) break;
         }
 
+        System.out.println("\nTeam 1: " + team1);
+        System.out.println("Team 2: " + team2);
+        System.out.println("-----------------------------------\n");
+
         //kdo vyhral? 
-        if (team1.isEmpty()) {
-            System.out.println("Team 2 wins the battle!");
-        } 
+        if (team2.isEmpty()) {
+            System.out.println("Team 1 wins the battle!");
+        }
+
+        else System.out.println("Team 2 wins the battle!");
     }
 }

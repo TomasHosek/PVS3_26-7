@@ -5,7 +5,7 @@ import java.util.Queue;
 
 public class QueueRacing {
 
-    private static final int LAP_COUNT = 10;
+    public static final int LAP_COUNT = 10;
 
     public static void main(String[] args) {
 
