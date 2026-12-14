@@ -1,19 +1,19 @@
 package PRG.OOP.ADTS;
 
-public class LinkStack implements MyStack {
+public class LinkStack<T> implements MyStack<E> {
 
     @Override
-    public void load(String bullet) {
+    public void load(T bullet) {
 
     }
 
     @Override
-    public String pop() {
+    public T pop() {
         return "";
     }
 
     @Override
-    public String peek() {
+    public E peek() {
         return "";
     }
 

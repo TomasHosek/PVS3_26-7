@@ -93,18 +93,13 @@ public class QueueTest {
         }
     }
 }
-class Employee{
-    String name;
-    int freeTime;
-    int reward;
-    int tasksDone;
 
-    static class Employee {
+    class Employee {
 
-        private String name;
-        private int freeTime;
-        private int tasksCompleted;
-        private int totalReward;
+        String name;
+        int freeTime;
+        int tasksCompleted;
+        int totalReward;
 
         public Employee(String name, int freeTime) {
 
@@ -132,10 +127,10 @@ class Employee{
         }
     }
 
-    static class Task {
+    class Task {
 
-        private String taskName;
-        private int completeTime;
+        String taskName;
+        int completeTime;
 
         public Task(String taskName, int completeTime) {
 
@@ -143,4 +138,3 @@ class Employee{
             this.completeTime = completeTime;
         }
     }
-}

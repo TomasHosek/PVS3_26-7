@@ -1,21 +1,21 @@
 package PRG.OOP.ADTS;
 
-public class StringStack implements MyStack {
+public class StringStack<T> implements MyStack<E> {
 
-    String[] data;
+    T[] data;
     int stackTop;
 
     private static final int BASE_SIZE = 17;
 
     public StringStack() {
 
-        data = new String[BASE_SIZE];
+        data = (T[]) new Object[BASE_SIZE];
         stackTop = 0;
     }
 
     private void expandArray() {
 
-        String[] newStack = new String[(int) (data.length * 1.5)];
+        T[] newStack = (T[]) new Object[(int) (data.length * 1.5)];
 
         for (int i = 0; i < data.length; i++) {
 
@@ -26,34 +26,34 @@ public class StringStack implements MyStack {
     }
 
     @Override
-    public void load(String bullet) {
+    public void load(T bullet) {
 
         data[stackTop] = bullet;
         stackTop++;
     }
 
     @Override
-    public String pop() {
+    public T pop() {
 
         if (stackTop == 0) {
 
             return null;
         }
 
-        String casing = data[stackTop-1];
+        T casing = data[stackTop-1];
         stackTop--;
         return casing;
     }
 
     @Override
-    public String peek() {
+    public T peek() {
 
         if (isEmpty()) {
 
             return null;
         }
 
-        return data[stackTop - 1];
+        return T[stackTop - 1];
     }
 
     @Override

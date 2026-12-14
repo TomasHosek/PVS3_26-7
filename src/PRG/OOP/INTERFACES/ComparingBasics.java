@@ -1,4 +1,6 @@
 package PRG.OOP.INTERFACES;
+import PRG.OOP.ADTS.GENERICS.Basics;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -59,6 +61,21 @@ class Item implements Comparable<Item> {
 
 public class ComparingBasics {
 
+    public static <M extends Comparable<M>> M maxElements(M[] arr) {
+
+        M max = arr[0];
+
+        for (M prvek : arr) {
+
+            if (max.compareTo(prvek) < 0) {
+
+                max = prvek;
+            }
+        }
+
+        return max;
+    }
+
     static void printList(ArrayList<Item> items) {
 
         for (Item i : items){
@@ -73,13 +90,11 @@ public class ComparingBasics {
 
         items.add(new Item("Oříšky", 500, 2));
         items.add(new Item("Hrušky", 100, 0.33));
-        items.add(new Item("Ruby fantasy Monster", 10000, 1.5));
         items.add(new Item("Kuře na Habiře", 5, 8));
+        items.add(new Item("Ruby fantasy Monster", 10000, 1.5));
 
-        printList(items);
-        System.out.println();
-        items.sort(Item.BY_NAME);
-        printList(items);
-        System.out.println("\n");
+        Item[] itemsArray = {items.get(0), items.get(1), items.get(2), items.get(3)};
+
+        System.out.println(maxElements(itemsArray));
     }
 }

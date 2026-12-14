@@ -1,9 +1,9 @@
 package PRG.OOP.ADTS;
 
-public interface MyStack {
+public interface MyStack<E> {
 
-    void load(String bullet);
-    String pop();
-    String peek();
+    void load(E bullet);
+    E pop();
+    E peek();
     boolean isEmpty();
 }
