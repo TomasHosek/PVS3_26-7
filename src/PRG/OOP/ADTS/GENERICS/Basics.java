@@ -32,6 +32,34 @@ public class Basics {
         return max;
     }
 
+    public int add(int a, int b) { return a + b; }
+
+    void swap(int[] arr, int index1, int index2) {
+
+        for (int i = 0; i < arr.length; i++) {
+
+            int temp = arr[index1];
+            arr[index1] = arr[index2];
+            arr[index2] = temp;
+        }
+    }
+
+    <T> void genericSwap(T[] arr, int index1, int index2) {
+
+        T temp = arr[index1];
+        arr[index1] = arr[index2];
+        arr[index2] = temp;
+    }
+
+    <T extends Comparable<T>> T getMaxValue(T x, T y, T z) {
+
+        if (x.compareTo(y) > 0 && x.compareTo(z) > 0) return x;
+
+        else if (y.compareTo(z) > 0) return y;
+
+        else return z;
+    }
+
     static void main() {
 
         Integer[] array = {1, 2, 3};

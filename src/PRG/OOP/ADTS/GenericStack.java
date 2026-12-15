@@ -1,13 +1,13 @@
 package PRG.OOP.ADTS;
 
-public class StringStack<T> implements MyStack<E> {
+public class GenericStack<T> implements MyStack<T> {
 
     T[] data;
     int stackTop;
 
     private static final int BASE_SIZE = 17;
 
-    public StringStack() {
+    public GenericStack() {
 
         data = (T[]) new Object[BASE_SIZE];
         stackTop = 0;
@@ -53,7 +53,7 @@ public class StringStack<T> implements MyStack<E> {
             return null;
         }
 
-        return T[stackTop - 1];
+        return data[stackTop - 1];
     }
 
     @Override
@@ -64,7 +64,7 @@ public class StringStack<T> implements MyStack<E> {
 
     static void main() {
 
-        StringStack stack = new StringStack();
+        GenericStack stack = new GenericStack();
         stack.load("1");
         stack.load("2");
         System.out.println(stack.peek());
